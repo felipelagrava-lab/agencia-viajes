@@ -20,6 +20,9 @@ const ARCHIVOS = ['sucursales', 'hoteles', 'vuelos', 'turistas', 'viajas', 'hosp
 const CLASES = ['Turista', 'Primera'];
 const REGIMENES = ['Media pension', 'Pension completa'];
 
+const API_BACKEND = 'http://localhost:3000';
+let backendDisponible = null;
+
 let estado = null; // copia en memoria de todos los datos
 
 // ---------------------------------------------------------------------
@@ -30,7 +33,6 @@ function copiar(valor) {
 }
 
 function normalizar(texto) {
-  // para comparar sin importar mayúsculas ni tildes ("Cochabamba" = "cochabamba")
   return String(texto ?? '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -66,12 +68,25 @@ function esFechaValida(texto) {
   return fecha.getUTCFullYear() === a && fecha.getUTCMonth() === m - 1 && fecha.getUTCDate() === d;
 }
 
+async function pedirBackend(ruta) {
+  if (backendDisponible === false) return null;
+  try {
+    const resp = await fetch(`${API_BACKEND}${ruta}`, {
+      signal: AbortSignal.timeout(800),
+    });
+    if (!resp.ok) return null;
+    backendDisponible = true;
+    return await resp.json();
+  } catch {
+    backendDisponible = false;
+    return null;
+  }
+}
+
 function guardarEstado() {
   try {
     localStorage.setItem(CLAVE_ALMACEN, JSON.stringify(estado));
   } catch (error) {
-    // si el navegador no deja guardar (modo privado, cupo lleno) la web sigue
-    // funcionando con los datos en memoria, solo que no se conservan al recargar
     console.warn('No se pudo guardar en localStorage:', error.message);
   }
 }
@@ -86,7 +101,7 @@ async function cargarEstado() {
       return estado;
     }
   } catch (error) {
-    // localStorage no disponible o con datos dañados: se vuelve a cargar desde los json
+    // se vuelve a cargar desde los json
   }
 
   const nuevo = {};
@@ -98,7 +113,7 @@ async function cargarEstado() {
     nuevo[nombre] = await respuesta.json();
   }
   const mayorCodigo = Math.max(...nuevo.turistas.map((t) => Number(t.Cod_Turista.slice(1))));
-  nuevo.contadorTurista = mayorCodigo + 1; // equivale a la secuencia Seq_Turista de SQL Server
+  nuevo.contadorTurista = mayorCodigo + 1;
   estado = nuevo;
   guardarEstado();
   return estado;
@@ -111,13 +126,52 @@ function ocupadasVuelo(datos, nroVuelo, clase) {
 }
 
 function conDisponibilidad(datos, vuelo) {
-  // equivale a la vista vw_VuelosDisponibles
   const plazasPrimera = vuelo.Plazas_Totales - vuelo.Plazas_Turista;
   return {
     ...vuelo,
     Libres_Turista: vuelo.Plazas_Turista - ocupadasVuelo(datos, vuelo.Nro_Vuelo, 'Turista'),
     Libres_Primera: plazasPrimera - ocupadasVuelo(datos, vuelo.Nro_Vuelo, 'Primera'),
   };
+}
+
+function aplicarFiltrosVuelos(lista, filtros = {}) {
+  let resultado = [...lista];
+
+  if (filtros.origen) {
+    resultado = resultado.filter((v) => normalizar(v.Origen) === normalizar(filtros.origen));
+  }
+  if (filtros.destino) {
+    resultado = resultado.filter((v) => normalizar(v.Destino) === normalizar(filtros.destino));
+  }
+  if (filtros.fecha && filtros.fecha.length >= 10) {
+    resultado = resultado.filter((v) => String(v.Fecha_Hora ?? '').slice(0, 10) === filtros.fecha);
+  }
+  if (filtros.soloDisponibles) {
+    const clase = filtros.clase;
+    resultado = resultado.filter((v) => {
+      if (clase === 'Turista') return (v.Libres_Turista ?? v.Plazas_Turista ?? 0) > 0;
+      if (clase === 'Primera') return (v.Libres_Primera ?? 0) > 0;
+      return (v.Libres_Turista ?? v.Plazas_Turista ?? 0) > 0 || (v.Libres_Primera ?? 0) > 0;
+    });
+  }
+  resultado.sort((a, b) => String(a.Fecha_Hora ?? '').localeCompare(String(b.Fecha_Hora ?? '')));
+  return resultado;
+}
+
+function aplicarFiltrosHoteles(lista, filtros = {}) {
+  let resultado = [...lista];
+
+  if (filtros.ciudad) {
+    resultado = resultado.filter((h) => normalizar(h.Ciudad) === normalizar(filtros.ciudad));
+  }
+  if (filtros.estrellasMin) {
+    resultado = resultado.filter((h) => Number(h.Estrellas) >= Number(filtros.estrellasMin));
+  }
+  if (filtros.soloDisponibles) {
+    resultado = resultado.filter((h) => Number(h.Plazas_Disp) > 0);
+  }
+  resultado.sort((a, b) => String(a.Cod_Hotel ?? '').localeCompare(String(b.Cod_Hotel ?? '')));
+  return resultado;
 }
 
 // ---------------------------------------------------------------------
@@ -130,46 +184,25 @@ export async function getSucursales() {
 
 // filtros opcionales: { origen, destino, fecha: 'AAAA-MM-DD', clase, soloDisponibles }
 export async function getVuelos(filtros = {}) {
-  const datos = await cargarEstado();
-  let lista = datos.vuelos.map((vuelo) => conDisponibilidad(datos, vuelo));
+  const remotos = await pedirBackend('/api/vuelos');
+  if (Array.isArray(remotos)) {
+    return copiar(aplicarFiltrosVuelos(remotos, filtros));
+  }
 
-  if (filtros.origen) {
-    lista = lista.filter((v) => normalizar(v.Origen) === normalizar(filtros.origen));
-  }
-  if (filtros.destino) {
-    lista = lista.filter((v) => normalizar(v.Destino) === normalizar(filtros.destino));
-  }
-  if (filtros.fecha) {
-    lista = lista.filter((v) => v.Fecha_Hora.slice(0, 10) === filtros.fecha);
-  }
-  if (filtros.soloDisponibles) {
-    const clase = filtros.clase;
-    lista = lista.filter((v) => {
-      if (clase === 'Turista') return v.Libres_Turista > 0;
-      if (clase === 'Primera') return v.Libres_Primera > 0;
-      return v.Libres_Turista > 0 || v.Libres_Primera > 0;
-    });
-  }
-  lista.sort((a, b) => a.Fecha_Hora.localeCompare(b.Fecha_Hora));
-  return copiar(lista);
+  const datos = await cargarEstado();
+  const conLibres = datos.vuelos.map((vuelo) => conDisponibilidad(datos, vuelo));
+  return copiar(aplicarFiltrosVuelos(conLibres, filtros));
 }
 
 // filtros opcionales: { ciudad, estrellasMin, soloDisponibles }
 export async function getHoteles(filtros = {}) {
-  const datos = await cargarEstado();
-  let lista = [...datos.hoteles];
+  const remotos = await pedirBackend('/api/hoteles');
+  if (Array.isArray(remotos)) {
+    return copiar(aplicarFiltrosHoteles(remotos, filtros));
+  }
 
-  if (filtros.ciudad) {
-    lista = lista.filter((h) => normalizar(h.Ciudad) === normalizar(filtros.ciudad));
-  }
-  if (filtros.estrellasMin) {
-    lista = lista.filter((h) => h.Estrellas >= Number(filtros.estrellasMin));
-  }
-  if (filtros.soloDisponibles) {
-    lista = lista.filter((h) => h.Plazas_Disp > 0);
-  }
-  lista.sort((a, b) => a.Cod_Hotel.localeCompare(b.Cod_Hotel));
-  return copiar(lista);
+  const datos = await cargarEstado();
+  return copiar(aplicarFiltrosHoteles(datos.hoteles, filtros));
 }
 
 // equivale a la vista vw_ReservasTurista (vuelos y hoteles en una sola lista)
@@ -183,9 +216,9 @@ export async function getReservas(codTurista) {
       Cod_Turista: viaje.Cod_Turista,
       Tipo: 'Vuelo',
       Referencia: viaje.Nro_Vuelo,
-      Detalle: `${vuelo.Origen} - ${vuelo.Destino}`,
+      Detalle: vuelo ? `${vuelo.Origen} - ${vuelo.Destino}` : viaje.Nro_Vuelo,
       Fecha_Reserva: viaje.Fecha_Reserva,
-      Fecha_Inicio: vuelo.Fecha_Hora,
+      Fecha_Inicio: vuelo ? vuelo.Fecha_Hora : viaje.Fecha_Reserva,
       Fecha_Fin: null,
       Opcion: viaje.Clase,
       Monto: viaje.Monto,
@@ -199,7 +232,7 @@ export async function getReservas(codTurista) {
       Cod_Turista: estadia.Cod_Turista,
       Tipo: 'Hotel',
       Referencia: estadia.Cod_Hotel,
-      Detalle: hotel.Nombre,
+      Detalle: hotel ? hotel.Nombre : estadia.Cod_Hotel,
       Fecha_Reserva: estadia.Fecha_Reserva,
       Fecha_Inicio: estadia.Fecha_Llegada,
       Fecha_Fin: estadia.Fecha_Partida,
@@ -209,7 +242,7 @@ export async function getReservas(codTurista) {
     });
   }
 
-  reservas.sort((a, b) => a.Fecha_Inicio.localeCompare(b.Fecha_Inicio));
+  reservas.sort((a, b) => String(a.Fecha_Inicio ?? '').localeCompare(String(b.Fecha_Inicio ?? '')));
   return copiar(reservas);
 }
 
@@ -217,7 +250,6 @@ export async function getReservas(codTurista) {
 // Operaciones (equivalen a los procedimientos sp_... de SQL Server)
 // ---------------------------------------------------------------------
 
-// datos: { Nombre, Apellidos, Direccion, Telefono (opcional), Correo, Cod_Sucursal }
 export async function registrarTurista(datosTurista) {
   const datos = await cargarEstado();
   const { Nombre, Apellidos, Direccion, Telefono, Correo, Cod_Sucursal } = datosTurista ?? {};
@@ -280,7 +312,6 @@ export async function crearReservaVuelo(codTurista, nroVuelo, clase) {
 
   const precio = clase === 'Turista' ? vuelo.Precio_Turista : vuelo.Precio_Primera;
   if (previa) {
-    // estaba cancelada: se reactiva, igual que en el procedimiento de SQL Server
     previa.Clase = clase;
     previa.Monto = precio;
     previa.Estado = 'Confirmada';
@@ -299,7 +330,6 @@ export async function crearReservaVuelo(codTurista, nroVuelo, clase) {
   return { Cod_Turista: codTurista, Nro_Vuelo: nroVuelo, Clase: clase, Monto: precio, Estado: 'Confirmada' };
 }
 
-// fechas en formato 'AAAA-MM-DD'
 export async function crearReservaHotel(codTurista, codHotel, fechaLlegada, fechaPartida, regimen) {
   const datos = await cargarEstado();
 
@@ -369,9 +399,6 @@ export async function crearReservaHotel(codTurista, codHotel, fechaLlegada, fech
   };
 }
 
-// atajo para la web: tipo = 'vuelo' o 'hotel'
-//   crearReserva('vuelo', { Cod_Turista, Nro_Vuelo, Clase })
-//   crearReserva('hotel', { Cod_Turista, Cod_Hotel, Fecha_Llegada, Fecha_Partida, Regimen })
 export async function crearReserva(tipo, d) {
   if (tipo === 'vuelo') {
     return crearReservaVuelo(d.Cod_Turista, d.Nro_Vuelo, d.Clase);
@@ -409,12 +436,11 @@ export async function cancelarReservaHotel(codTurista, codHotel, fechaLlegada) {
   }
   estadia.Estado = 'Cancelada';
   const hotel = datos.hoteles.find((h) => h.Cod_Hotel === codHotel);
-  hotel.Plazas_Disp += 1; // la plaza vuelve a quedar libre
+  hotel.Plazas_Disp += 1;
   guardarEstado();
   return { Cod_Turista: codTurista, Cod_Hotel: codHotel, Fecha_Llegada: fechaLlegada, Estado: 'Cancelada' };
 }
 
-// borra lo guardado en el navegador y vuelve a los datos originales de data/
 export async function reiniciarDatos() {
   try {
     localStorage.removeItem(CLAVE_ALMACEN);
