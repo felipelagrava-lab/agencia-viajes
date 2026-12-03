@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="RED BULL enterprise, agencia de viajes.">
+<title>Vuelos | RED BULL enterprise</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css"></head><body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container"><a class="navbar-brand brand-mark" href="index.html">RED BULL <span>enterprise</span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+<div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto">
+<li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+<li class="nav-item"><a class="nav-link" href="vuelos.html">Vuelos</a></li>
+<li class="nav-item"><a class="nav-link" href="hoteles.html">Hoteles</a></li>
+<li class="nav-item"><a class="nav-link" href="reservas.html">Mis reservas</a></li>
+<li class="nav-item"><a class="nav-link" href="registro.html">Registro</a></li>
+</ul></div></div></nav>
+<main class="container py-4">
+<div class="page-heading"><div class="section-kicker">Catálogo</div><h1 class="fw-bold">Vuelos disponibles</h1><p class="text-secondary">Filtra por ruta y fecha. Selecciona la clase al reservar.</p></div>
+<div id="mensaje" class="mb-3" aria-live="polite"></div>
+<form id="filtrosVuelos" class="card card-body mb-4"><div class="row g-3 align-items-end">
+<div class="col-md-3"><label class="form-label">Origen</label><select id="origen" class="form-select"><option value="">Todos</option></select></div>
+<div class="col-md-3"><label class="form-label">Destino</label><select id="destino" class="form-select"><option value="">Todos</option></select></div>
+<div class="col-md-3"><label class="form-label">Fecha</label><input id="fecha" type="date" class="form-control"></div>
+<div class="col-md-3"><button class="btn btn-danger w-100">Aplicar filtros</button></div>
+</div><div class="form-check mt-3"><input class="form-check-input" type="checkbox" id="soloDisponibles" checked><label class="form-check-label" for="soloDisponibles">Mostrar solo vuelos con plazas disponibles</label></div></form>
+<div id="listaVuelos" class="row g-3"></div>
+<div class="modal fade" id="modalReservaVuelo" tabindex="-1"><div class="modal-dialog"><form id="formReservaVuelo" class="modal-content">
+<div class="modal-header"><h5 class="modal-title">Reservar vuelo</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+<div class="modal-body"><input type="hidden" id="nroVuelo"><p id="detalleVuelo" class="fw-semibold"></p>
+<label class="form-label" for="turistaVuelo">Turista</label><select id="turistaVuelo" class="form-select mb-3" required></select>
+<label class="form-label" for="claseVuelo">Clase</label><select id="claseVuelo" class="form-select" required><option>Turista</option><option>Primera</option></select></div>
+<div class="modal-footer"><button class="btn btn-secondary" type="button" data-bs-dismiss="modal">Cerrar</button><button class="btn btn-danger">Confirmar reserva</button></div>
+</form></div></div>
+</main>
+<footer class="mt-5 py-4"><div class="container d-flex flex-column flex-md-row justify-content-between gap-2">
+<strong>RED BULL enterprise</strong><span>Agencia de viajes · Proyecto académico</span></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script type="module" src="js/vuelos.js"></script>
+</body></html>
