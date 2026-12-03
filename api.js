@@ -205,6 +205,11 @@ export async function getHoteles(filtros = {}) {
   return copiar(aplicarFiltrosHoteles(datos.hoteles, filtros));
 }
 
+export async function getTuristas() {
+  const datos = await cargarEstado();
+  return copiar(datos.turistas);
+}
+
 // equivale a la vista vw_ReservasTurista (vuelos y hoteles en una sola lista)
 export async function getReservas(codTurista) {
   const datos = await cargarEstado();
