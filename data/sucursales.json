@@ -1,0 +1,37 @@
+[
+  {
+    "Cod_Sucursal": "S001",
+    "Nombre": "Sucursal Centro",
+    "Direccion": "Av. Cañoto #350",
+    "Ciudad": "Santa Cruz",
+    "Telefono": "33354120"
+  },
+  {
+    "Cod_Sucursal": "S002",
+    "Nombre": "Sucursal Prado",
+    "Direccion": "Av. 16 de Julio #1520",
+    "Ciudad": "La Paz",
+    "Telefono": "22418830"
+  },
+  {
+    "Cod_Sucursal": "S003",
+    "Nombre": "Sucursal Heroínas",
+    "Direccion": "Av. Heroínas #410",
+    "Ciudad": "Cochabamba",
+    "Telefono": "44251190"
+  },
+  {
+    "Cod_Sucursal": "S004",
+    "Nombre": "Sucursal Capital",
+    "Direccion": "Calle Bolívar #215",
+    "Ciudad": "Sucre",
+    "Telefono": "64602245"
+  },
+  {
+    "Cod_Sucursal": "S005",
+    "Nombre": "Sucursal Chaco",
+    "Direccion": "Av. Camacho #780",
+    "Ciudad": "Tarija",
+    "Telefono": null
+  }
+]

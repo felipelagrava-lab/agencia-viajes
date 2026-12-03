@@ -1,0 +1,98 @@
+[
+  {
+    "Cod_Turista": "T00001",
+    "Nro_Vuelo": "VU0101",
+    "Clase": "Primera",
+    "Monto": 1650,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-20T10:15:00"
+  },
+  {
+    "Cod_Turista": "T00001",
+    "Nro_Vuelo": "VU0102",
+    "Clase": "Primera",
+    "Monto": 1650,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-20T10:15:00"
+  },
+  {
+    "Cod_Turista": "T00002",
+    "Nro_Vuelo": "VU0101",
+    "Clase": "Turista",
+    "Monto": 780,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-22T16:40:00"
+  },
+  {
+    "Cod_Turista": "T00002",
+    "Nro_Vuelo": "VU0102",
+    "Clase": "Turista",
+    "Monto": 780,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-22T16:40:00"
+  },
+  {
+    "Cod_Turista": "T00003",
+    "Nro_Vuelo": "VU0201",
+    "Clase": "Turista",
+    "Monto": 520,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-25T09:05:00"
+  },
+  {
+    "Cod_Turista": "T00004",
+    "Nro_Vuelo": "VU0202",
+    "Clase": "Primera",
+    "Monto": 1250,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-26T11:30:00"
+  },
+  {
+    "Cod_Turista": "T00005",
+    "Nro_Vuelo": "VU0201",
+    "Clase": "Turista",
+    "Monto": 520,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-27T15:20:00"
+  },
+  {
+    "Cod_Turista": "T00006",
+    "Nro_Vuelo": "VU0301",
+    "Clase": "Turista",
+    "Monto": 690,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-28T13:10:00"
+  },
+  {
+    "Cod_Turista": "T00007",
+    "Nro_Vuelo": "VU0302",
+    "Clase": "Turista",
+    "Monto": 640,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-29T18:45:00"
+  },
+  {
+    "Cod_Turista": "T00009",
+    "Nro_Vuelo": "VU0601",
+    "Clase": "Turista",
+    "Monto": 700,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-30T08:55:00"
+  },
+  {
+    "Cod_Turista": "T00010",
+    "Nro_Vuelo": "VU0302",
+    "Clase": "Turista",
+    "Monto": 640,
+    "Estado": "Cancelada",
+    "Fecha_Reserva": "2026-11-30T12:00:00"
+  },
+  {
+    "Cod_Turista": "T00011",
+    "Nro_Vuelo": "VU0402",
+    "Clase": "Primera",
+    "Monto": 1600,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-12-01T09:30:00"
+  }
+]

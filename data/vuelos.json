@@ -1,0 +1,134 @@
+[
+  {
+    "Nro_Vuelo": "VU0101",
+    "Aerolinea": "AeroAndes",
+    "Fecha_Hora": "2027-03-15T08:30:00",
+    "Origen": "Santa Cruz",
+    "Destino": "La Paz",
+    "Plazas_Totales": 150,
+    "Plazas_Turista": 120,
+    "Precio_Turista": 780,
+    "Precio_Primera": 1650
+  },
+  {
+    "Nro_Vuelo": "VU0102",
+    "Aerolinea": "AeroAndes",
+    "Fecha_Hora": "2027-03-16T14:45:00",
+    "Origen": "La Paz",
+    "Destino": "Santa Cruz",
+    "Plazas_Totales": 150,
+    "Plazas_Turista": 120,
+    "Precio_Turista": 780,
+    "Precio_Primera": 1650
+  },
+  {
+    "Nro_Vuelo": "VU0201",
+    "Aerolinea": "Condor Air",
+    "Fecha_Hora": "2027-03-20T09:15:00",
+    "Origen": "Santa Cruz",
+    "Destino": "Cochabamba",
+    "Plazas_Totales": 100,
+    "Plazas_Turista": 80,
+    "Precio_Turista": 520,
+    "Precio_Primera": 1100
+  },
+  {
+    "Nro_Vuelo": "VU0202",
+    "Aerolinea": "Condor Air",
+    "Fecha_Hora": "2027-03-22T17:00:00",
+    "Origen": "Cochabamba",
+    "Destino": "Sucre",
+    "Plazas_Totales": 90,
+    "Plazas_Turista": 75,
+    "Precio_Turista": 610,
+    "Precio_Primera": 1250
+  },
+  {
+    "Nro_Vuelo": "VU0301",
+    "Aerolinea": "AeroAndes",
+    "Fecha_Hora": "2027-03-28T06:50:00",
+    "Origen": "La Paz",
+    "Destino": "Uyuni",
+    "Plazas_Totales": 70,
+    "Plazas_Turista": 55,
+    "Precio_Turista": 690,
+    "Precio_Primera": 1400
+  },
+  {
+    "Nro_Vuelo": "VU0302",
+    "Aerolinea": "Sol del Oriente",
+    "Fecha_Hora": "2027-04-05T11:20:00",
+    "Origen": "Santa Cruz",
+    "Destino": "Sucre",
+    "Plazas_Totales": 100,
+    "Plazas_Turista": 80,
+    "Precio_Turista": 640,
+    "Precio_Primera": 1300
+  },
+  {
+    "Nro_Vuelo": "VU0401",
+    "Aerolinea": "Condor Air",
+    "Fecha_Hora": "2027-03-18T07:10:00",
+    "Origen": "Cochabamba",
+    "Destino": "Santa Cruz",
+    "Plazas_Totales": 100,
+    "Plazas_Turista": 80,
+    "Precio_Turista": 520,
+    "Precio_Primera": 1100
+  },
+  {
+    "Nro_Vuelo": "VU0402",
+    "Aerolinea": "AeroAndes",
+    "Fecha_Hora": "2027-03-23T10:00:00",
+    "Origen": "Santa Cruz",
+    "Destino": "La Paz",
+    "Plazas_Totales": 150,
+    "Plazas_Turista": 120,
+    "Precio_Turista": 760,
+    "Precio_Primera": 1600
+  },
+  {
+    "Nro_Vuelo": "VU0501",
+    "Aerolinea": "Sol del Oriente",
+    "Fecha_Hora": "2027-04-10T13:30:00",
+    "Origen": "Sucre",
+    "Destino": "Santa Cruz",
+    "Plazas_Totales": 100,
+    "Plazas_Turista": 80,
+    "Precio_Turista": 640,
+    "Precio_Primera": 1300
+  },
+  {
+    "Nro_Vuelo": "VU0502",
+    "Aerolinea": "AeroAndes",
+    "Fecha_Hora": "2027-04-12T16:20:00",
+    "Origen": "La Paz",
+    "Destino": "Cochabamba",
+    "Plazas_Totales": 90,
+    "Plazas_Turista": 70,
+    "Precio_Turista": 560,
+    "Precio_Primera": 1180
+  },
+  {
+    "Nro_Vuelo": "VU0601",
+    "Aerolinea": "Condor Air",
+    "Fecha_Hora": "2027-04-15T08:05:00",
+    "Origen": "Santa Cruz",
+    "Destino": "Tarija",
+    "Plazas_Totales": 80,
+    "Plazas_Turista": 65,
+    "Precio_Turista": 700,
+    "Precio_Primera": 1450
+  },
+  {
+    "Nro_Vuelo": "VU0602",
+    "Aerolinea": "Condor Air",
+    "Fecha_Hora": "2027-04-20T18:40:00",
+    "Origen": "Tarija",
+    "Destino": "Santa Cruz",
+    "Plazas_Totales": 80,
+    "Plazas_Turista": 65,
+    "Precio_Turista": 700,
+    "Precio_Primera": 1450
+  }
+]

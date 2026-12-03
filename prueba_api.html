@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba de api.js</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 12px; color: #1a2b4a; }
+    h1 { color: #1f4e9c; font-size: 1.3rem; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 16px; }
+    th, td { border: 1px solid #b7c7e6; padding: 6px 8px; text-align: left; font-size: 0.9rem; }
+    th { background: #e6eefb; }
+    button { margin-right: 6px; padding: 6px 10px; cursor: pointer; }
+    #mensaje { margin: 10px 0; font-weight: bold; min-height: 1.2em; }
+    .error { color: #b3261e; }
+    .bien { color: #1b7a3d; }
+  </style>
+</head>
+<body>
+  <h1>Prueba de api.js (Agencia de Viajes)</h1>
+  <p>
+    <button id="btnReservar">Reservar VU0401 (Turista) con T00008</button>
+    <button id="btnCancelar">Cancelar esa reserva</button>
+    <button id="btnReiniciar">Reiniciar datos</button>
+  </p>
+  <div id="mensaje"></div>
+  <h2>Vuelos</h2>
+  <table id="tablaVuelos"></table>
+  <h2>Hoteles</h2>
+  <table id="tablaHoteles"></table>
+
+  <script type="module">
+    import { getVuelos, getHoteles, crearReserva, cancelarReservaVuelo, reiniciarDatos } from './api.js';
+
+    const mensaje = document.getElementById('mensaje');
+
+    function avisar(texto, esError) {
+      mensaje.textContent = texto;
+      mensaje.className = esError ? 'error' : 'bien';
+    }
+
+    async function dibujar() {
+      const vuelos = await getVuelos();
+      document.getElementById('tablaVuelos').innerHTML =
+        '<tr><th>Vuelo</th><th>Ruta</th><th>Salida</th><th>Libres turista</th><th>Libres primera</th><th>Precios (Bs)</th></tr>' +
+        vuelos.map((v) =>
+          `<tr><td>${v.Nro_Vuelo}</td><td>${v.Origen} - ${v.Destino}</td><td>${v.Fecha_Hora.replace('T', ' ').slice(0, 16)}</td>` +
+          `<td>${v.Libres_Turista}</td><td>${v.Libres_Primera}</td><td>${v.Precio_Turista} / ${v.Precio_Primera}</td></tr>`
+        ).join('');
+
+      const hoteles = await getHoteles();
+      document.getElementById('tablaHoteles').innerHTML =
+        '<tr><th>Hotel</th><th>Ciudad</th><th>Estrellas</th><th>Plazas</th><th>Tarifa MP / PC (Bs)</th></tr>' +
+        hoteles.map((h) =>
+          `<tr><td>${h.Nombre}</td><td>${h.Ciudad}</td><td>${h.Estrellas}</td><td>${h.Plazas_Disp}</td>` +
+          `<td>${h.Tarifa_Media_Pension} / ${h.Tarifa_Pension_Completa}</td></tr>`
+        ).join('');
+    }
+
+    async function ejecutar(accion, textoBien) {
+      try {
+        await accion();
+        avisar(textoBien, false);
+      } catch (error) {
+        avisar(error.message, true);
+      }
+      await dibujar();
+    }
+
+    document.getElementById('btnReservar').addEventListener('click', () =>
+      ejecutar(() => crearReserva('vuelo', { Cod_Turista: 'T00008', Nro_Vuelo: 'VU0401', Clase: 'Turista' }),
+               'Reserva creada: las plazas libres de VU0401 bajaron en 1.'));
+    document.getElementById('btnCancelar').addEventListener('click', () =>
+      ejecutar(() => cancelarReservaVuelo('T00008', 'VU0401'), 'Reserva cancelada: la plaza volvió a quedar libre.'));
+    document.getElementById('btnReiniciar').addEventListener('click', () =>
+      ejecutar(() => reiniciarDatos(), 'Datos reiniciados a los originales.'));
+
+    dibujar().catch((error) => avisar(error.message, true));
+  </script>
+</body>
+</html>

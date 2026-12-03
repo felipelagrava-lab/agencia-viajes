@@ -1,0 +1,110 @@
+[
+  {
+    "Cod_Turista": "T00001",
+    "Nombre": "Marcelo",
+    "Apellidos": "Rojas Quispe",
+    "Direccion": "Av. Banzer 3er anillo #410",
+    "Telefono": "77112233",
+    "Correo": "marcelo.rojas@ejemplo.com",
+    "Cod_Sucursal": "S001"
+  },
+  {
+    "Cod_Turista": "T00002",
+    "Nombre": "Lucía",
+    "Apellidos": "Flores Mamani",
+    "Direccion": "Calle Sucre #128",
+    "Telefono": "70655432",
+    "Correo": "lucia.flores@ejemplo.com",
+    "Cod_Sucursal": "S001"
+  },
+  {
+    "Cod_Turista": "T00003",
+    "Nombre": "Andrés",
+    "Apellidos": "Vaca Justiniano",
+    "Direccion": "Av. Irala #560",
+    "Telefono": null,
+    "Correo": "andres.vaca@ejemplo.com",
+    "Cod_Sucursal": "S002"
+  },
+  {
+    "Cod_Turista": "T00004",
+    "Nombre": "Carla",
+    "Apellidos": "Choque Limachi",
+    "Direccion": "Sopocachi, Calle Aspiazu #90",
+    "Telefono": "72244556",
+    "Correo": "carla.choque@ejemplo.com",
+    "Cod_Sucursal": "S002"
+  },
+  {
+    "Cod_Turista": "T00005",
+    "Nombre": "Diego",
+    "Apellidos": "Salvatierra Paz",
+    "Direccion": "Av. América #780",
+    "Telefono": "69887711",
+    "Correo": "diego.salvatierra@ejemplo.com",
+    "Cod_Sucursal": "S003"
+  },
+  {
+    "Cod_Turista": "T00006",
+    "Nombre": "Valeria",
+    "Apellidos": "Cuéllar Roca",
+    "Direccion": "Calle Ayacucho #301",
+    "Telefono": "76543210",
+    "Correo": "valeria.cuellar@ejemplo.com",
+    "Cod_Sucursal": "S003"
+  },
+  {
+    "Cod_Turista": "T00007",
+    "Nombre": "Fernando",
+    "Apellidos": "Gutiérrez Soliz",
+    "Direccion": "Calle Ravelo #45",
+    "Telefono": "71234987",
+    "Correo": "fernando.gutierrez@ejemplo.com",
+    "Cod_Sucursal": "S004"
+  },
+  {
+    "Cod_Turista": "T00008",
+    "Nombre": "Mariana",
+    "Apellidos": "Eguez Barba",
+    "Direccion": "Av. Las Américas #99",
+    "Telefono": null,
+    "Correo": "mariana.eguez@ejemplo.com",
+    "Cod_Sucursal": "S001"
+  },
+  {
+    "Cod_Turista": "T00009",
+    "Nombre": "Sebastián",
+    "Apellidos": "Montaño Arce",
+    "Direccion": "Calle Bolívar #77",
+    "Telefono": "68899001",
+    "Correo": "sebastian.montano@ejemplo.com",
+    "Cod_Sucursal": "S005"
+  },
+  {
+    "Cod_Turista": "T00010",
+    "Nombre": "Camila",
+    "Apellidos": "Terrazas Núñez",
+    "Direccion": "Calle Dalence #52",
+    "Telefono": "73344556",
+    "Correo": "camila.terrazas@ejemplo.com",
+    "Cod_Sucursal": "S004"
+  },
+  {
+    "Cod_Turista": "T00011",
+    "Nombre": "Rodrigo",
+    "Apellidos": "Pinto Áñez",
+    "Direccion": "Av. Villazón #1020",
+    "Telefono": "71122090",
+    "Correo": "rodrigo.pinto@ejemplo.com",
+    "Cod_Sucursal": "S002"
+  },
+  {
+    "Cod_Turista": "T00012",
+    "Nombre": "Daniela",
+    "Apellidos": "Suárez Ribera",
+    "Direccion": "Av. Alemana #305",
+    "Telefono": "77889900",
+    "Correo": "daniela.suarez@ejemplo.com",
+    "Cod_Sucursal": "S001"
+  }
+]

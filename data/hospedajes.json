@@ -1,0 +1,102 @@
+[
+  {
+    "Cod_Turista": "T00001",
+    "Cod_Hotel": "H002",
+    "Fecha_Llegada": "2027-03-15",
+    "Regimen": "Pension completa",
+    "Fecha_Partida": "2027-03-16",
+    "Monto": 950,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-20T10:20:00"
+  },
+  {
+    "Cod_Turista": "T00001",
+    "Cod_Hotel": "H002",
+    "Fecha_Llegada": "2027-04-10",
+    "Regimen": "Media pension",
+    "Fecha_Partida": "2027-04-13",
+    "Monto": 2160,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-20T10:25:00"
+  },
+  {
+    "Cod_Turista": "T00002",
+    "Cod_Hotel": "H002",
+    "Fecha_Llegada": "2027-03-15",
+    "Regimen": "Media pension",
+    "Fecha_Partida": "2027-03-16",
+    "Monto": 720,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-22T16:45:00"
+  },
+  {
+    "Cod_Turista": "T00003",
+    "Cod_Hotel": "H003",
+    "Fecha_Llegada": "2027-03-20",
+    "Regimen": "Media pension",
+    "Fecha_Partida": "2027-03-23",
+    "Monto": 1140,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-25T09:10:00"
+  },
+  {
+    "Cod_Turista": "T00004",
+    "Cod_Hotel": "H004",
+    "Fecha_Llegada": "2027-03-22",
+    "Regimen": "Pension completa",
+    "Fecha_Partida": "2027-03-26",
+    "Monto": 2600,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-26T11:35:00"
+  },
+  {
+    "Cod_Turista": "T00005",
+    "Cod_Hotel": "H003",
+    "Fecha_Llegada": "2027-03-20",
+    "Regimen": "Pension completa",
+    "Fecha_Partida": "2027-03-24",
+    "Monto": 2080,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-27T15:25:00"
+  },
+  {
+    "Cod_Turista": "T00006",
+    "Cod_Hotel": "H005",
+    "Fecha_Llegada": "2027-03-28",
+    "Regimen": "Media pension",
+    "Fecha_Partida": "2027-03-30",
+    "Monto": 800,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-28T13:15:00"
+  },
+  {
+    "Cod_Turista": "T00007",
+    "Cod_Hotel": "H004",
+    "Fecha_Llegada": "2027-04-05",
+    "Regimen": "Media pension",
+    "Fecha_Partida": "2027-04-08",
+    "Monto": 1440,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-29T18:50:00"
+  },
+  {
+    "Cod_Turista": "T00009",
+    "Cod_Hotel": "H008",
+    "Fecha_Llegada": "2027-04-15",
+    "Regimen": "Pension completa",
+    "Fecha_Partida": "2027-04-18",
+    "Monto": 1770,
+    "Estado": "Confirmada",
+    "Fecha_Reserva": "2026-11-30T09:00:00"
+  },
+  {
+    "Cod_Turista": "T00010",
+    "Cod_Hotel": "H010",
+    "Fecha_Llegada": "2027-04-05",
+    "Regimen": "Media pension",
+    "Fecha_Partida": "2027-04-08",
+    "Monto": 1950,
+    "Estado": "Cancelada",
+    "Fecha_Reserva": "2026-11-30T12:05:00"
+  }
+]
